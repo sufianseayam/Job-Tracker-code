@@ -1,9 +1,3 @@
-## Welcome To ( সহজ সরল সিম্পল ) Assignment - 4 
-
-
----
-# 📅 No Deadline For 60 marks <span style="color: #22c55e;">( যেকোনো সময়ে সাবমিট করলেই ৬০ মার্কে কাউন্ট হবে এবং এর জন্য কোনো লাইফ ব্যবহার করতে হবে না)</span>
-
 
 # Main Requirements
 
@@ -55,15 +49,78 @@
 ## Answers to Questions
 
 ### 1. What is the difference between getElementById, getElementsByClassName, and querySelector / querySelectorAll?
+1. getElementById()
+
+Selects one element by its ID
+
+ID must be unique
+
+Returns: single element
+
+getElementsByClassName()
+
+Selects elements by class name
+
+Returns: HTMLCollection (live collection)
+
+
+
 
 ### 2. How do you create and insert a new element into the DOM?
+//create
+const div = document.createElement("div");
+//insert
+div.innerText = "Hello World";
+// OR
+div.innerHTML = "<p>Hello World</p>";
 
 ### 3. What is Event Bubbling? And how does it work?
+Event Bubbling is when an event starts from the target element and then propagates (bubbles up) to its parent elements, all the way up to the document.
+
+ How it works (simple idea)
+
+When you click a child element:
+
+ First → event runs on the child
+ Then → moves to parent
+ Then → parent’s parent …
+ Continues up to document
 
 ### 4. What is Event Delegation in JavaScript? Why is it useful?
+Event Delegation is a technique where you add one event listener to a parent element instead of adding listeners to many child elements.
+
+It works because of event bubbling (events go from child → parent).
 
 ### 5. What is the difference between preventDefault() and stopPropagation() methods?
+event.preventDefault()
 
+Stops the browser’s default behavior
+
+ Example:
+<a href="https://google.com" id="link">Go</a>
+document.getElementById("link").addEventListener("click", function(e) {
+  e.preventDefault();
+  console.log("Link click stopped");
+});
+Result:
+
+ Link will NOT open
+
+Your JS still runs
+
+ event.stopPropagation()
+
+Stops event bubbling (child → parent)
+
+Example:
+document.getElementById("child").addEventListener("click", function(e) {
+  e.stopPropagation();
+  console.log("Child only");
+});
+Result:
+
+Only child event runs
+ Parent event will NOT run
 ---
 
 
